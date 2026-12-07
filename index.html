@@ -1,24 +1,517 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Make dark: classes follow the .dark class instead of the system setting -->
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+    </style>
+    <!-- Apply saved theme before paint (no flash) -->
+    <script>
+      try {
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="./src/css/style.css" />
-</head>
-<body>
-  <h1 class="text-3xl font-bold underline">
-    Hello world!
-  </h1>
-   <h1>Font Awesome Icons</h1>
+  </head>
+  <body>
+    <div
+      class="min-h-screen bg-slate-100 font-['Roboto',sans-serif] leading-normal text-slate-900 dark:bg-slate-950 dark:text-slate-100"
+    >
+      <header
+        class="sticky top-0 z-20 bg-slate-900 text-white dark:border-b dark:border-slate-800 dark:bg-slate-950"
+      >
+        <div
+          class="mx-auto max-w-[1100px] flex flex-wrap items-center gap-x-4 gap-y-2.5 px-[2px] py-2.5"
+        >
+          <a
+            href="index.html"
+            class="text-2xl font-extrabold no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            >aurora<span>-</span><span class="text-blue-300">store</span></a
+          >
+          <div class="flex min-w-0 flex-[1_1_260px]" role="search">
+            <input
+              type="search"
+              placeholder="Search…"
+              aria-label="Search"
+              class="min-w-0 flex-1 rounded-l-md bg-white px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            />
 
-    <i class="fa fa-home"></i>
-    <i class="fa fa-user"></i>
-    <i class="fa fa-search"></i>
-    <i class="fa fa-shopping-cart"></i>
-    <i class="fa fa-heart"></i>
-    <i class="fa fa-camera"></i>
-    <i class="fa fa-bars"></i>
-</body>
+            <button
+              type="button"
+              class="flex items-center gap-2 rounded-r-md bg-blue-700 px-[18px] font-bold text-white dark:bg-blue-400 dark:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            >
+              <i class="fa fa-search" aria-hidden="true"></i>
+            </button>
+          </div>
+          <a
+            href="#"
+            class="rounded-md border-2 border-slate-600 px-3.5 py-2 font-semibold text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            >🛒 Cart<b
+              class="ml-1.5 rounded-full bg-rose-600 px-2 py-px text-sm text-white"
+              >0</b
+            ></a
+          >
+          <!-- Dark / Light mode toggle -->
+          <button
+            type="button"
+            id="theme-toggle"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border-2 border-slate-600 text-xl text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+          >
+            <span class="dark:hidden" aria-hidden="true">🌙</span>
+            <span class="hidden dark:inline" aria-hidden="true">☀️</span>
+            <span class="sr-only"
+              ><span class="dark:hidden">Switch to dark mode</span
+              ><span class="hidden dark:inline"
+                >Switch to light mode</span
+              ></span
+            >
+          </button>
+        </div>
+        <nav
+          class="bg-slate-800 dark:bg-slate-900"
+          aria-label="Main navigation"
+        >
+          <div
+            class="mx-auto max-w-[1100px] flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-[18px] py-1"
+          >
+            <a
+              href="index.html"
+              aria-current="page"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline bg-slate-700 dark:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >Home</a
+            ><a
+              href="laptops.html"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >Laptops</a
+            ><a
+              href="hardware.html"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >Hardware</a
+            ><a
+              href="about.html"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >About</a
+            ><a
+              href="contact.html"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >Contact</a
+            >
+          </div>
+        </nav>
+      </header>
+      <section
+        aria-roledescription="carousel"
+        aria-label="Featured products"
+        class="relative   overflow-hidden  bg-white dark:border-slate-700 dark:bg-slate-900"
+      >
+        <!-- Hidden radios: they must come before the track -->
+        <input
+          type="radio"
+          name="slide"
+          id="s1"
+          value="1"
+          checked
+          aria-label="Slide 1"
+          class="peer/s1 sr-only"
+        />
+        <input
+          type="radio"
+          name="slide"
+          id="s2"
+          value="2"
+          aria-label="Slide 2"
+          class="peer/s2 sr-only"
+        />
+        <input
+          type="radio"
+          name="slide"
+          id="s3"
+          value="3"
+          aria-label="Slide 3"
+          class="peer/s3 sr-only"
+        />
+        <input
+          type="radio"
+          name="slide"
+          id="s4"
+          value="4"
+          aria-label="Slide 4"
+          class="peer/s4 sr-only"
+        />
+
+        <!-- Track: moves one full slide per step -->
+        <div class="carousel-track flex">
+          <!-- Slide 1 -->
+          <figure class="relative w-full shrink-0">
+            <img
+              src="./assets/images/slide1.jpg"
+              alt="Laptops on display"
+              class="h-56 w-full object-cover sm:h-80"
+            />
+            <!-- Phone: tap anywhere = next slide -->
+            <label
+              for="s2"
+              aria-hidden="true"
+              class="absolute inset-0 cursor-pointer sm:hidden"
+            ></label>
+            <!-- Larger screens: arrows -->
+            <label
+              for="s3"
+              aria-hidden="true"
+              class="absolute top-1/2 left-3 hidden -translate-y-1/2 cursor-pointer rounded-full bg-slate-900/70 px-3 py-1.5 text-xl text-white hover:bg-slate-900 sm:block forced-colors:border"
+              >‹</label
+            >
+            <label
+              for="s2"
+              aria-hidden="true"
+              class="absolute top-1/2 right-3 hidden -translate-y-1/2 cursor-pointer rounded-full bg-slate-900/70 px-3 py-1.5 text-xl text-white hover:bg-slate-900 sm:block forced-colors:border"
+              >›</label
+            >
+          </figure>
+
+          <!-- Slide 2 -->
+          <figure class="relative w-full shrink-0">
+            <img
+              src="./assets/images/slide2.png"
+              alt="Computer parts on a desk"
+              class="h-56 w-full object-cover sm:h-80"
+            />
+            <label
+              for="s3"
+              aria-hidden="true"
+              class="absolute inset-0 cursor-pointer sm:hidden"
+            ></label>
+            <label
+              for="s1"
+              aria-hidden="true"
+              class="absolute top-1/2 left-3 hidden -translate-y-1/2 cursor-pointer rounded-full bg-slate-900/70 px-3 py-1.5 text-xl text-white hover:bg-slate-900 sm:block forced-colors:border"
+              >‹</label
+            >
+            <label
+              for="s3"
+              aria-hidden="true"
+              class="absolute top-1/2 right-3 hidden -translate-y-1/2 cursor-pointer rounded-full bg-slate-900/70 px-3 py-1.5 text-xl text-white hover:bg-slate-900 sm:block forced-colors:border"
+              >›</label
+            >
+          </figure>
+
+          <!-- Slide 3 -->
+          <figure class="relative w-full  shrink-0">
+            <img
+              src="./assets/images/slide3.png"
+              alt="Sale banner"
+              class="h-56 w-full object-cover sm:h-80"
+            />
+
+            <label
+              for="s4"
+              aria-hidden="true"
+              class="absolute inset-0 cursor-pointer sm:hidden"
+            ></label>
+
+            <label
+              for="s2"
+              aria-hidden="true"
+              class="absolute top-1/2 left-3 hidden -translate-y-1/2 cursor-pointer rounded-full bg-slate-900/70 px-3 py-1.5 text-xl text-white sm:block"
+              >‹</label
+            >
+
+            <label
+              for="s4"
+              aria-hidden="true"
+              class="absolute top-1/2 right-3 hidden -translate-y-1/2 cursor-pointer rounded-full bg-slate-900/70 px-3 py-1.5 text-xl text-white sm:block"
+              >›</label
+            >
+          </figure>
+          <!-- Slide 4 -->
+          <figure class="relative w-full  shrink-0">
+            <img
+              src="./assets/images/slide4.jpg"
+              alt="New featured product"
+              class=" h-56 w-full object-cover sm:h-80"
+            />
+
+            <label
+              for="s1"
+              aria-hidden="true"
+              class="absolute inset-0 cursor-pointer sm:hidden"
+            ></label>
+
+            <label
+              for="s3"
+              aria-hidden="true"
+              class="absolute top-1/2 left-3 hidden -translate-y-1/2 cursor-pointer rounded-full bg-slate-900/70 px-3 py-1.5 text-xl text-white sm:block"
+              >‹</label
+            >
+
+            <label
+              for="s1"
+              aria-hidden="true"
+              class="absolute top-1/2 right-3 hidden -translate-y-1/2 cursor-pointer rounded-full bg-slate-900/70 px-3 py-1.5 text-xl text-white sm:block"
+              >›</label
+            >
+          </figure>
+        </div>
+      </section>
+      <div
+        class="overflow-hidden bg-slate-800 dark:bg-slate-900 py-2 text-slate-200"
+      >
+        <div class="marquee-text whitespace-nowrap font-semibold px-2">
+          Welcome to Aurora Store! ✨ Discover the latest laptops and amazing
+          deals! Welcome to Aurora Store! ✨ Discover the latest laptops and
+          amazing deals!
+        </div>
+      </div>
+      <main class="mx-auto max-w-[1100px] px-[18px] pt-5 pb-10">
+      
+        <div
+          class="mt-[18px] mb-2 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3"
+        >
+          <div
+            class="rounded-[10px] px-3.5 py-3 text-[.95rem] bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700"
+          >
+            <b class="block">🚚 Free delivery</b
+            ><span class="text-slate-600 dark:text-slate-400"
+              >On orders over $50</span
+            >
+          </div>
+          <div
+            class="rounded-[10px] px-3.5 py-3 text-[.95rem] bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700"
+          >
+            <b class="block">🛡️ 1-year warranty</b
+            ><span class="text-slate-600 dark:text-slate-400"
+              >On all hardware</span
+            >
+          </div>
+          <div
+            class="rounded-[10px] px-3.5 py-3 text-[.95rem] bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700"
+          >
+            <b class="block">↩️ 7-day returns</b
+            ><span class="text-slate-600 dark:text-slate-400"
+              >If you change your mind</span
+            >
+          </div>
+          <div
+            class="rounded-[10px] px-3.5 py-3 text-[.95rem] bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700"
+          >
+            <b class="block">💬 Expert help</b
+            ><span class="text-slate-600 dark:text-slate-400"
+              >Ask us before you buy</span
+            >
+          </div>
+        </div>
+        <h2 class="mt-[34px] mb-1 text-[1.4rem] font-bold">Laptops by brand</h2>
+        <p class="mb-3.5 text-slate-600 dark:text-slate-400">
+          Pick your favorite brand.
+        </p>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-3">
+          <a
+            href="laptops.html#apple"
+            class="rounded-[10px] px-3.5 py-[18px] text-center no-underline bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700 hover:border-blue-700 dark:hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            ><i class="block text-[2.4rem] not-italic">🍎</i
+            ><b class="mt-1.5 block">Apple</b></a
+          ><a
+            href="laptops.html#asus"
+            class="rounded-[10px] px-3.5 py-[18px] text-center no-underline bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700 hover:border-blue-700 dark:hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            ><i class="block text-[2.4rem] not-italic">💻</i
+            ><b class="mt-1.5 block">Asus</b></a
+          ><a
+            href="laptops.html#lenovo"
+            class="rounded-[10px] px-3.5 py-[18px] text-center no-underline bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700 hover:border-blue-700 dark:hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            ><i class="block text-[2.4rem] not-italic">💼</i
+            ><b class="mt-1.5 block">Lenovo</b></a
+          >
+        </div>
+        <h2 class="mt-[34px] mb-1 text-[1.4rem] font-bold">Hardware by type</h2>
+        <p class="mb-3.5 text-slate-600 dark:text-slate-400">
+          Build or upgrade your PC.
+        </p>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-3">
+          <a
+            href="hardware.html#ram"
+            class="rounded-[10px] px-3.5 py-[18px] text-center no-underline bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700 hover:border-blue-700 dark:hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            ><i class="block text-[2.4rem] not-italic">🧩</i
+            ><b class="mt-1.5 block">RAM</b></a
+          ><a
+            href="hardware.html#ssd"
+            class="rounded-[10px] px-3.5 py-[18px] text-center no-underline bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700 hover:border-blue-700 dark:hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            ><i class="block text-[2.4rem] not-italic">💾</i
+            ><b class="mt-1.5 block">SSD</b></a
+          ><a
+            href="hardware.html#vga"
+            class="rounded-[10px] px-3.5 py-[18px] text-center no-underline bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700 hover:border-blue-700 dark:hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            ><i class="block text-[2.4rem] not-italic">🎮</i
+            ><b class="mt-1.5 block">VGA</b></a
+          ><a
+            href="hardware.html#motherboard"
+            class="rounded-[10px] px-3.5 py-[18px] text-center no-underline bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700 hover:border-blue-700 dark:hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            ><i class="block text-[2.4rem] not-italic">🔌</i
+            ><b class="mt-1.5 block">Motherboard</b></a
+          ><a
+            href="hardware.html#cpu"
+            class="rounded-[10px] px-3.5 py-[18px] text-center no-underline bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700 hover:border-blue-700 dark:hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            ><i class="block text-[2.4rem] not-italic">🧠</i
+            ><b class="mt-1.5 block">CPU</b></a
+          >
+        </div>
+      </main>
+      <footer
+        class="bg-slate-900 text-[.92rem] text-slate-300 dark:bg-slate-950 dark:border-t dark:border-slate-800"
+      >
+        <div
+          class="mx-auto max-w-[1100px] grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6 px-[18px] pt-8 pb-5"
+        >
+          <div>
+            <h4 class="mb-2.5 font-semibold text-white">CompuMart</h4>
+            <p>Laptops, PCs and computer parts for everyone.</p>
+          </div>
+          <div>
+            <h4 class="mb-2.5 font-semibold text-white">Laptops</h4>
+            <ul>
+              <li class="mb-1.5">
+                <a
+                  href="laptops.html#apple"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Apple</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="laptops.html#asus"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Asus</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="laptops.html#lenovo"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Lenovo</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="mb-2.5 font-semibold text-white">Hardware</h4>
+            <ul>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#ram"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >RAM</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#ssd"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >SSD</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#vga"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >VGA</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#motherboard"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Motherboard</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#cpu"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >CPU</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="mb-2.5 font-semibold text-white">Company</h4>
+            <ul>
+              <li class="mb-1.5">
+                <a
+                  href="about.html"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >About us</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="about.html#team"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Our team</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="contact.html"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+            <div class="mt-2 flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                aria-label="Newsletter email"
+                class="min-w-0 flex-1 rounded-l-md bg-white px-2.5 py-2 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              /><button
+                type="button"
+                class="rounded-r-md px-3.5 font-bold bg-blue-700 text-white dark:bg-blue-400 dark:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >
+                Join
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-slate-700 px-[18px] py-4 text-center">
+          © 2026 CompuMart – a student project by Ban Pov, Mao Kanha, Meng
+          Mealea and Thin Chhorrina.
+          <a
+            href="#"
+            class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            >Back to top</a
+          >
+        </div>
+      </footer>
+    </div>
+
+    <!-- Dark / Light mode toggle logic -->
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+
+      function syncButton() {
+        toggle.setAttribute("aria-pressed", root.classList.contains("dark"));
+      }
+      syncButton();
+
+      toggle.addEventListener("click", () => {
+        const isDark = root.classList.toggle("dark");
+        try {
+          localStorage.setItem("theme", isDark ? "dark" : "light");
+        } catch (e) {}
+        syncButton();
+      });
+    </script>
+  </body>
 </html>

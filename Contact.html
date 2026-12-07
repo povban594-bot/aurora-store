@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./src/css/style.css" />
+  </head>
+  <body>
+    <div
+      class="min-h-screen bg-slate-100 font-['Roboto',sans-serif] leading-normal text-slate-900 dark:bg-slate-950 dark:text-slate-100"
+    >
+      <header
+        class="sticky top-0 z-20 bg-slate-900 text-white dark:border-b dark:border-slate-800 dark:bg-slate-950"
+      >
+        <div
+          class="mx-auto max-w-[1100px] flex flex-wrap items-center gap-x-4 gap-y-2.5 px-[18px] py-2.5"
+        >
+          <a
+            href="index.html"
+            class="text-2xl font-extrabold no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            >aurora<span>-</span><span class="text-blue-300">store</span></a
+          >
+          <div class="flex min-w-0 flex-[1_1_260px]" role="search">
+            <input
+              type="search"
+              placeholder="Search…"
+              aria-label="Search"
+              class="min-w-0 flex-1 rounded-l-md bg-white px-3.5 py-2.5 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            />
+
+            <button
+              type="button"
+              class="flex items-center gap-2 rounded-r-md bg-blue-700 px-[18px] font-bold text-white dark:bg-blue-400 dark:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            >
+              <i class="fa fa-search" aria-hidden="true"></i>
+            </button>
+          </div>
+          <a
+            href="#"
+            class="rounded-md border-2 border-slate-600 px-3.5 py-2 font-semibold text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            >🛒 Cart<b
+              class="ml-1.5 rounded-full bg-rose-600 px-2 py-px text-sm text-white"
+              >0</b
+            ></a
+          >
+        </div>
+        <nav
+          class="bg-slate-800 dark:bg-slate-900"
+          aria-label="Main navigation"
+        >
+          <div
+            class="mx-auto max-w-[1100px] flex flex-wrap items-center gap-x-1.5 gap-y-0.5 px-[18px] py-1"
+          >
+            <a
+              href="index.html"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >Home</a
+            ><a
+              href="laptops.html"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >Laptops</a
+            ><a
+              href="hardware.html"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >Hardware</a
+            ><a
+              href="about.html"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >About</a
+            ><a
+              href="contact.html"
+              aria-current="page"
+              class="rounded px-3.5 py-1.5 text-blue-50 no-underline bg-slate-700 dark:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >Contact</a
+            >
+          </div>
+        </nav>
+      </header>
+      <main class="mx-auto max-w-[1100px] px-[18px] pt-5 pb-10">
+        <h1 class="mt-2 mb-1 text-[clamp(1.7rem,5vw,2.4rem)] font-bold">
+          Contact us
+        </h1>
+        <p class="mb-3.5 text-slate-600 dark:text-slate-400">
+          Questions about an order or a product? Write to us.
+        </p>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
+          <div
+            class="rounded-[10px] px-5 py-[18px] bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700"
+          >
+            <h3 class="mb-1.5 text-[1.05rem] font-semibold">
+              Shop information
+            </h3>
+            <ul>
+              <li
+                class="border-b border-slate-300 py-2 last:border-b-0 dark:border-slate-700"
+              >
+                📍 Address: Your school or shop address here
+              </li>
+              <li
+                class="border-b border-slate-300 py-2 last:border-b-0 dark:border-slate-700"
+              >
+                📞 Phone: +855 12 345 678
+              </li>
+              <li
+                class="border-b border-slate-300 py-2 last:border-b-0 dark:border-slate-700"
+              >
+                ✉️ Email: hello@compumart.example
+              </li>
+              <li
+                class="border-b border-slate-300 py-2 last:border-b-0 dark:border-slate-700"
+              >
+                🕘 Open: Monday to Saturday, 8:00 to 18:00
+              </li>
+            </ul>
+          </div>
+          <form
+            action="#"
+            method="post"
+            class="rounded-[10px] px-5 py-[18px] bg-white border border-slate-300 dark:bg-slate-900 dark:border-slate-700"
+          >
+            <h3 class="mb-1.5 text-[1.05rem] font-semibold">Send a message</h3>
+            <label for="n" class="mt-2.5 mb-1 block font-semibold"
+              >Your name</label
+            ><input
+              id="n"
+              type="text"
+              placeholder="Your name"
+              class="w-full rounded-md border border-slate-300 bg-slate-100 px-3 py-2.5 text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            />
+            <label for="e" class="mt-2.5 mb-1 block font-semibold">Email</label
+            ><input
+              id="e"
+              type="email"
+              placeholder="you@example.com"
+              class="w-full rounded-md border border-slate-300 bg-slate-100 px-3 py-2.5 text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            />
+            <label for="m" class="mt-2.5 mb-1 block font-semibold"
+              >Message</label
+            ><textarea
+              id="m"
+              placeholder="How can we help?"
+              class="min-h-[110px] resize-y w-full rounded-md border border-slate-300 bg-slate-100 px-3 py-2.5 text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            ></textarea>
+            <button
+              type="button"
+              class="mt-3 cursor-pointer rounded-md px-6 py-2.5 text-base font-bold bg-blue-700 text-white dark:bg-blue-400 dark:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            >
+              Send message
+            </button>
+          </form>
+        </div>
+      </main>
+      <footer
+        class="bg-slate-900 text-[.92rem] text-slate-300 dark:bg-slate-950 dark:border-t dark:border-slate-800"
+      >
+        <div
+          class="mx-auto max-w-[1100px] grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6 px-[18px] pt-8 pb-5"
+        >
+          <div>
+            <h4 class="mb-2.5 font-semibold text-white">CompuMart</h4>
+            <p>Laptops, PCs and computer parts for everyone.</p>
+          </div>
+          <div>
+            <h4 class="mb-2.5 font-semibold text-white">Laptops</h4>
+            <ul>
+              <li class="mb-1.5">
+                <a
+                  href="laptops.html#apple"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Apple</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="laptops.html#asus"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Asus</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="laptops.html#lenovo"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Lenovo</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="mb-2.5 font-semibold text-white">Hardware</h4>
+            <ul>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#ram"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >RAM</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#ssd"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >SSD</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#vga"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >VGA</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#motherboard"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Motherboard</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="hardware.html#cpu"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >CPU</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="mb-2.5 font-semibold text-white">Company</h4>
+            <ul>
+              <li class="mb-1.5">
+                <a
+                  href="about.html"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >About us</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="about.html#team"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Our team</a
+                >
+              </li>
+              <li class="mb-1.5">
+                <a
+                  href="contact.html"
+                  class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+            <div class="mt-2 flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                aria-label="Newsletter email"
+                class="min-w-0 flex-1 rounded-l-md bg-white px-2.5 py-2 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              /><button
+                type="button"
+                class="rounded-r-md px-3.5 font-bold bg-blue-700 text-white dark:bg-blue-400 dark:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+              >
+                Join
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-slate-700 px-[18px] py-4 text-center">
+          © 2026 CompuMart – a student project by Ban Pov, Mao Kanha, Meng
+          Mealea and Thin Chhorrina.
+          <a
+            href="#"
+            class="text-slate-300 no-underline hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-400"
+            >Back to top</a
+          >
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -8,3 +8,49 @@
     font-weight: 400;
     font-style: normal;
 }
+  
+.carousel-track {
+  width: 400%;
+  animation: autoSlide 12s infinite;
+}
+
+.carousel-track > figure {
+  width: 25%;
+  flex: 0 0 25%;
+}
+
+@keyframes autoSlide {
+  0%, 22% {
+    transform: translateX(0);
+  }
+
+  25%, 47% {
+    transform: translateX(-25%);
+  }
+
+  50%, 72% {
+    transform: translateX(-50%);
+  }
+
+  75%, 97% {
+    transform: translateX(-75%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+.marquee-text {
+  display: inline-block;
+  animation: marquee 15s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
